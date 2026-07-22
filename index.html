@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我爱你</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景装饰层 -->
+    <div class="background"></div>
+    
+    <!-- 星星画布 -->
+    <canvas id="starsCanvas"></canvas>
+    
+    <!-- 漂浮爱心和粒子画布 -->
+    <canvas id="heartsCanvas"></canvas>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题容器 -->
+        <div class="title-container">
+            <h1 class="main-title">亲爱的</h1>
+        </div>
+        
+        <!-- 爱心包装器 -->
+        <div class="heart-wrapper" id="heartWrapper">
+            <!-- 主爱心元素 - 使用SVG绘制标准心形 -->
+            <div class="heart" id="mainHeart">
+                <svg viewBox="0 0 100 100" class="heart-svg">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b6b"/>
+                            <stop offset="100%" style="stop-color:#ff8e53"/>
+                        </linearGradient>
+                        <filter id="heartShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#ff6b6b" flood-opacity="0.4"/>
+                        </filter>
+                    </defs>
+                    <path d="M50 90 C50 90, 12 58, 12 28 C12 12, 26 0, 50 18 C74 0, 88 12, 88 28 C88 58, 50 90, 50 90" 
+                          fill="url(#heartGradient)" filter="url(#heartShadow)"/>
+                </svg>
+            </div>
+            <!-- 爱心光晕效果 -->
+            <div class="heart-glow"></div>
+        </div>
+        
+        <!-- 表白消息容器 -->
+        <div class="message-container">
+            <p class="love-message" id="loveMessage">
+                你好，强
+            </p>
+        </div>
+        
+        <!-- 隐藏消息（点击爱心后显示/隐藏） -->
+        <div class="hidden-message" id="hiddenMessage">
+            <p class="extra-message">
+                天天开心
+            </p>
+        </div>
+        
+        <!-- 音乐控制按钮 -->
+        <div class="music-control">
+            <button id="musicBtn" class="music-btn">
+                <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <span class="music-text">播放音乐</span>
+            </button>
+        </div>
+        
+        <!-- 提示文字 -->
+        <div class="hint-text">点击爱心查看消息</div>
+    </div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
